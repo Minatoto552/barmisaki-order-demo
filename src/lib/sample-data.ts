@@ -2,6 +2,8 @@ import type { NormalCocktailProduct, Order, Product } from '../types';
 
 const now = new Date().toISOString();
 const base = { createdBy: 'sample', isAvailable: true, createdAt: now, updatedAt: now } as const;
+/** JST date (YYYY-MM-DD) a number of days from today, so the sample limited items never expire. */
+const jstDay = (days: number) => new Date(Date.now() + 9 * 3_600_000 + days * 86_400_000).toISOString().slice(0, 10);
 const IMG = { normal: './normal-cocktail.svg', original: './original-cocktail.svg', food: './food.svg' };
 
 export const builtInNormalCocktail: NormalCocktailProduct = {
@@ -14,12 +16,12 @@ export const sampleProducts: Product[] = [
   {
     ...base, id: 'sample-limited-1', category: 'halloween', name: '雪明かりのホットワイン',
     imageUrl: IMG.original, creatorName: 'Mina', recipe: '赤ワイン 120ml\nシナモン・オレンジ・はちみつ',
-    limitedFrom: '2026-12-01', limitedUntil: '2027-01-10',
+    limitedFrom: jstDay(-7), limitedUntil: jstDay(30),
   },
   {
     ...base, id: 'sample-limited-2', category: 'halloween', name: '聖夜のいちごミルク',
     imageUrl: IMG.original, creatorName: 'Sora', recipe: 'いちごシロップ 30ml\nミルク 120ml',
-    limitedFrom: '2026-12-10', limitedUntil: '2026-12-31',
+    limitedFrom: jstDay(-3), limitedUntil: jstDay(14),
   },
   {
     ...base, id: 'sample-original', category: 'original_cocktail', name: '月灯りのクリームソーダ',
